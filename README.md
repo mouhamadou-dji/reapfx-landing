@@ -1,6 +1,6 @@
 # reapfx-landing
 
-Personal portfolio site for ReapFX — single static page, no build step.
+Personal portfolio site for Mouhamadou Djigo — single static page, no build step.
 
 - Project grid linking to the other public repos
 - Rate card for freelance services
