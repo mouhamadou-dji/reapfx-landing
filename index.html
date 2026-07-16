@@ -1,0 +1,383 @@
+<title>ReapFX — Solana tooling, trading systems, web dev</title>
+<meta name="description" content="ReapFX builds Solana deployment tooling, trading bots, and Chrome extensions. Freelance work available." />
+<style>
+  :root {
+    --bg: #F1EDE2;
+    --panel: #E8E2D2;
+    --panel-2: #DDD5BE;
+    --ink: #201C12;
+    --ink-muted: #6B6555;
+    --accent: #B8720A;
+    --accent-ink: #8F5A08;
+    --gain: #4B6B3A;
+    --loss: #A6432F;
+    --border: #D3CBB4;
+    --shadow: rgba(32,28,18,0.10);
+    --cursor-bg: var(--ink);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0B0D0A;
+      --panel: #14170F;
+      --panel-2: #1B1F15;
+      --ink: #E8E4D8;
+      --ink-muted: #8A8775;
+      --accent: #FFB000;
+      --accent-ink: #FFB000;
+      --gain: #3DDC84;
+      --loss: #FF6B5C;
+      --border: #262A1E;
+      --shadow: rgba(0,0,0,0.45);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0B0D0A; --panel: #14170F; --panel-2: #1B1F15; --ink: #E8E4D8; --ink-muted: #8A8775;
+    --accent: #FFB000; --accent-ink: #FFB000; --gain: #3DDC84; --loss: #FF6B5C;
+    --border: #262A1E; --shadow: rgba(0,0,0,0.45);
+  }
+  :root[data-theme="light"] {
+    --bg: #F1EDE2; --panel: #E8E2D2; --panel-2: #DDD5BE; --ink: #201C12; --ink-muted: #6B6555;
+    --accent: #B8720A; --accent-ink: #8F5A08; --gain: #4B6B3A; --loss: #A6432F;
+    --border: #D3CBB4; --shadow: rgba(32,28,18,0.10);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, "Segoe UI", system-ui, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .mono {
+    font-family: ui-monospace, "Cascadia Mono", "Berkeley Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  }
+
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  h1, h2, h3 { text-wrap: balance; margin: 0; }
+
+  /* ---------- ticker ---------- */
+  .ticker-wrap {
+    border-bottom: 1px solid var(--border);
+    background: var(--panel);
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 7px 0;
+  }
+  .ticker {
+    display: inline-block;
+    padding-left: 100%;
+    animation: scroll-left 38s linear infinite;
+  }
+  @keyframes scroll-left {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-100%); }
+  }
+  .ticker span {
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    margin-right: 2.5rem;
+    color: var(--ink-muted);
+  }
+  .ticker span b { color: var(--ink); font-weight: 600; }
+  .ticker .up { color: var(--gain); }
+  @media (prefers-reduced-motion: reduce) {
+    .ticker { animation: none; padding-left: 1.5rem; }
+  }
+
+  /* ---------- shell ---------- */
+  .shell { max-width: 1080px; margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 2.5rem); }
+
+  nav.top {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.4rem 0;
+  }
+  .wordmark {
+    font-weight: 700; font-size: 1.05rem; letter-spacing: 0.06em;
+  }
+  .wordmark .dot { color: var(--accent); }
+  .navlinks { display: flex; gap: 1.75rem; font-size: 0.85rem; letter-spacing: 0.02em; }
+  .navlinks a { text-decoration: none; color: var(--ink-muted); border-bottom: 1px solid transparent; padding-bottom: 2px; transition: color .15s, border-color .15s; }
+  .navlinks a:hover { color: var(--ink); border-color: var(--accent); }
+
+  /* ---------- hero ---------- */
+  .hero {
+    display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 3rem;
+    align-items: center;
+    padding: clamp(2.5rem, 6vw, 5rem) 0 clamp(3rem, 6vw, 4.5rem);
+  }
+  @media (max-width: 780px) { .hero { grid-template-columns: 1fr; } }
+
+  .eyebrow {
+    font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--accent-ink); margin-bottom: 0.9rem; display: block;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 4.8vw, 3.15rem);
+    line-height: 1.12;
+    font-weight: 700;
+  }
+  .hero h1 .accent { color: var(--accent-ink); }
+  .cursor {
+    display: inline-block; width: 0.55ch; height: 0.95em; background: var(--cursor-bg);
+    vertical-align: -0.12em; margin-left: 2px;
+    animation: blink 1.1s step-end infinite;
+  }
+  @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .hero p.lede {
+    margin-top: 1.15rem; font-size: 1.05rem; color: var(--ink-muted); max-width: 46ch;
+  }
+  .cta-row { display: flex; gap: 0.9rem; margin-top: 1.9rem; flex-wrap: wrap; }
+  .btn {
+    font-family: inherit; font-size: 0.85rem; letter-spacing: 0.01em;
+    padding: 0.7rem 1.1rem; border-radius: 3px; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    border: 1px solid var(--border); transition: transform .12s, border-color .15s, background .15s;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #0B0D0A; font-weight: 600; }
+  .btn.primary:hover { filter: brightness(1.06); }
+  .btn.ghost { color: var(--ink); background: transparent; }
+  .btn.ghost:hover { border-color: var(--accent-ink); }
+  .btn .mono { opacity: 0.7; }
+
+  /* ---------- terminal panel ---------- */
+  .panel {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 6px;
+    box-shadow: 0 12px 28px -14px var(--shadow);
+    overflow: hidden;
+  }
+  .panel-head {
+    display: flex; gap: 6px; padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--border);
+    background: var(--panel-2);
+  }
+  .panel-head i { width: 9px; height: 9px; border-radius: 50%; background: var(--border); display: inline-block; }
+  .panel-body { padding: 1.1rem 1.2rem; font-size: 0.82rem; }
+  .panel-body .row { display: flex; justify-content: space-between; gap: 1rem; padding: 0.32rem 0; color: var(--ink-muted); border-bottom: 1px dashed var(--border); }
+  .panel-body .row:last-child { border-bottom: none; }
+  .panel-body .row b { color: var(--ink); font-weight: 600; }
+  .status-live { color: var(--gain); }
+
+  /* ---------- sections ---------- */
+  section { padding: clamp(2.5rem, 5vw, 3.5rem) 0; border-top: 1px solid var(--border); }
+  .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 1.8rem; flex-wrap: wrap; }
+  .section-head h2 { font-size: 1.4rem; }
+  .section-head .count { font-size: 0.78rem; color: var(--ink-muted); }
+
+  /* ---------- positions grid ---------- */
+  .positions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  @media (max-width: 900px) { .positions { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 620px) { .positions { grid-template-columns: 1fr; } }
+
+  .position {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 6px;
+    padding: 1.15rem 1.2rem; display: flex; flex-direction: column; gap: 0.7rem;
+    transition: border-color .15s, transform .15s;
+  }
+  .position:hover { border-color: var(--accent-ink); transform: translateY(-2px); }
+  .position .tick-row { display: flex; align-items: center; justify-content: space-between; }
+  .ticker-sym { font-size: 0.85rem; font-weight: 700; color: var(--accent-ink); }
+  .ticker-chg { font-size: 0.72rem; }
+  .position h3 { font-size: 0.98rem; font-weight: 600; }
+  .position p { font-size: 0.85rem; color: var(--ink-muted); margin: 0; flex-grow: 1; }
+  .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tag { font-size: 0.68rem; letter-spacing: 0.03em; padding: 0.2rem 0.5rem; border-radius: 3px; background: var(--panel-2); color: var(--ink-muted); border: 1px solid var(--border); }
+  .position .go { font-size: 0.78rem; text-decoration: none; color: var(--ink); border-top: 1px solid var(--border); padding-top: 0.6rem; margin-top: 0.2rem; }
+  .position .go:hover { color: var(--accent-ink); }
+
+  /* ---------- rate card ---------- */
+  table.rates { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  table.rates th { text-align: left; font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-muted); font-weight: 600; padding: 0 0 0.6rem; border-bottom: 1px solid var(--border); }
+  table.rates td { padding: 0.85rem 0; border-bottom: 1px dashed var(--border); vertical-align: top; }
+  table.rates tr:last-child td { border-bottom: none; }
+  table.rates td.price, table.rates th.price { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .rate-name { font-weight: 600; }
+  .rate-desc { color: var(--ink-muted); font-size: 0.82rem; margin-top: 0.2rem; }
+  .table-scroll { overflow-x: auto; }
+
+  /* ---------- contact ---------- */
+  .contact-panel { max-width: 640px; }
+  .prompt-line { font-size: 0.95rem; margin-bottom: 0.3rem; }
+  .prompt-line .p1 { color: var(--gain); }
+  .prompt-line .p2 { color: var(--accent-ink); }
+  .contact-links { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.4rem; }
+
+  footer { padding: 2.2rem 0 3rem; font-size: 0.78rem; color: var(--ink-muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.6rem; }
+</style>
+
+<div class="ticker-wrap">
+  <div class="ticker mono">
+    <span><b>$DESK</b> degen-desk <span class="up">● active</span></span>
+    <span><b>$DEPLOY</b> solana-token-deployer <span class="up">● live</span></span>
+    <span><b>$HEDGE</b> asymmetric-hedge-bot <span class="up">● active</span></span>
+    <span><b>$REVERT</b> mean-reversion-bot <span class="up">● active</span></span>
+    <span><b>$BREAK</b> donchian-breakout-bot <span class="up">● active</span></span>
+    <span>freelance slots open — Q3 2026</span>
+    <span><b>$DESK</b> degen-desk <span class="up">● active</span></span>
+    <span><b>$DEPLOY</b> solana-token-deployer <span class="up">● live</span></span>
+    <span><b>$HEDGE</b> asymmetric-hedge-bot <span class="up">● active</span></span>
+    <span><b>$REVERT</b> mean-reversion-bot <span class="up">● active</span></span>
+    <span><b>$BREAK</b> donchian-breakout-bot <span class="up">● active</span></span>
+    <span>freelance slots open — Q3 2026</span>
+  </div>
+</div>
+
+<div class="shell">
+  <nav class="top">
+    <div class="wordmark mono">REAPFX<span class="dot">.</span></div>
+    <div class="navlinks">
+      <a href="#positions">Projects</a>
+      <a href="#rates">Services</a>
+      <a href="#contact">Contact</a>
+      <a href="https://github.com/mouhamadou-dji">GitHub</a>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div>
+      <span class="eyebrow mono">Paris, FR · independent</span>
+      <h1>Solana tooling. Trading systems.<br><span class="accent">Web dev.</span><span class="cursor"></span></h1>
+      <p class="lede">I build token deployment tooling, trading bots, and Chrome extensions for the Solana ecosystem — then ship clean web builds for local businesses on the side.</p>
+      <div class="cta-row">
+        <a class="btn primary mono" href="#positions">view work</a>
+        <a class="btn ghost mono" href="#contact"><span class="mono">$</span> get in touch</a>
+      </div>
+    </div>
+
+    <div class="panel mono">
+      <div class="panel-head"><i></i><i></i><i></i></div>
+      <div class="panel-body">
+        <div class="row"><span>status</span><b class="status-live">● available for work</b></div>
+        <div class="row"><span>stack</span><b>python · rust · node · luau</b></div>
+        <div class="row"><span>focus</span><b>solana · trading systems</b></div>
+        <div class="row"><span>based</span><b>paris, france</b></div>
+        <div class="row"><span>reply time</span><b>&lt; 24h</b></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="positions">
+    <div class="section-head">
+      <h2>Open positions</h2>
+      <span class="count mono">6 repos · public</span>
+    </div>
+    <div class="positions">
+
+      <div class="position">
+        <div class="tick-row"><span class="ticker-sym mono">$DESK</span><span class="ticker-chg mono up">active</span></div>
+        <h3>degen-desk</h3>
+        <p>Trading dashboard — exit planner, position sizer, live journal, session stats.</p>
+        <div class="tags"><span class="tag mono">HTML/JS</span><span class="tag mono">Gumroad</span></div>
+        <a class="go" href="https://github.com/mouhamadou-dji/degen-desk">→ view repo</a>
+      </div>
+
+      <div class="position">
+        <div class="tick-row"><span class="ticker-sym mono">$DEPLOY</span><span class="ticker-chg mono up">live</span></div>
+        <h3>solana-token-deployer</h3>
+        <p>Token deployment toolkit for pump.fun and Raydium launches.</p>
+        <div class="tags"><span class="tag mono">Python</span><span class="tag mono">Solana</span></div>
+        <a class="go" href="https://github.com/mouhamadou-dji/solana-token-deployer">→ view repo</a>
+      </div>
+
+      <div class="position">
+        <div class="tick-row"><span class="ticker-sym mono">$HEDGE</span><span class="ticker-chg mono up">active</span></div>
+        <h3>asymmetric-hedge-bot</h3>
+        <p>Binance USDM futures hedge engine, v3. Asymmetric risk sizing.</p>
+        <div class="tags"><span class="tag mono">Python</span><span class="tag mono">Binance</span></div>
+        <a class="go" href="https://github.com/mouhamadou-dji/asymmetric-hedge-bot">→ view repo</a>
+      </div>
+
+      <div class="position">
+        <div class="tick-row"><span class="ticker-sym mono">$REVERT</span><span class="ticker-chg mono up">active</span></div>
+        <h3>mean-reversion-bot</h3>
+        <p>Coinbase Advanced Trade spot bot running a mean-reversion strategy.</p>
+        <div class="tags"><span class="tag mono">Python</span><span class="tag mono">Coinbase</span></div>
+        <a class="go" href="https://github.com/mouhamadou-dji/mean-reversion-bot">→ view repo</a>
+      </div>
+
+      <div class="position">
+        <div class="tick-row"><span class="ticker-sym mono">$BREAK</span><span class="ticker-chg mono up">active</span></div>
+        <h3>donchian-breakout-bot</h3>
+        <p>Bybit BTC/ETH/SOL 1H breakout system using Donchian channels.</p>
+        <div class="tags"><span class="tag mono">Python</span><span class="tag mono">Bybit</span></div>
+        <a class="go" href="https://github.com/mouhamadou-dji/donchian-breakout-bot">→ view repo</a>
+      </div>
+
+      <div class="position">
+        <div class="tick-row"><span class="ticker-sym mono">$FX</span><span class="ticker-chg mono up">new</span></div>
+        <h3>reapfx-landing</h3>
+        <p>This site. Portfolio, rate card, and contact — source available.</p>
+        <div class="tags"><span class="tag mono">HTML/CSS</span></div>
+        <a class="go" href="https://github.com/mouhamadou-dji/reapfx-landing">→ view repo</a>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="rates">
+    <div class="section-head">
+      <h2>Rate card</h2>
+      <span class="count mono">fixed-price preferred</span>
+    </div>
+    <div class="table-scroll">
+      <table class="rates">
+        <thead>
+          <tr><th>Service</th><th class="price">Price</th><th>Delivery</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><div class="rate-name">Solana token deployment</div><div class="rate-desc">pump.fun / Raydium launch, metadata, initial LP setup</div></td>
+            <td class="price mono">€100–300</td>
+            <td class="mono">24–48h</td>
+          </tr>
+          <tr>
+            <td><div class="rate-name">Custom trading bot</div><div class="rate-desc">Binance, Bybit, or Coinbase — backtesting and alerts on request</div></td>
+            <td class="price mono">€500–1,500</td>
+            <td class="mono">3–7 days</td>
+          </tr>
+          <tr>
+            <td><div class="rate-name">Chrome extension</div><div class="rate-desc">built around your workflow, Manifest V3</div></td>
+            <td class="price mono">€300–800</td>
+            <td class="mono">5–10 days</td>
+          </tr>
+          <tr>
+            <td><div class="rate-name">Small business website</div><div class="rate-desc">for Paris salons, restaurants, local shops</div></td>
+            <td class="price mono">€500–1,000</td>
+            <td class="mono">5–7 days</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="section-head"><h2>Contact</h2></div>
+    <div class="contact-panel panel mono">
+      <div class="panel-head"><i></i><i></i><i></i></div>
+      <div class="panel-body" style="font-size:0.88rem;">
+        <div class="prompt-line"><span class="p1">reapfx</span><span class="p2">@paris</span> ~ % <span>open --new-project</span></div>
+        <div class="prompt-line" style="color:var(--ink-muted);">→ fastest reply via email or Fiverr. usually &lt; 24h.</div>
+        <div class="contact-links">
+          <a class="btn primary" href="mailto:contact@reapfx.dev">email</a>
+          <a class="btn ghost" href="https://fiverr.com">Fiverr</a>
+          <a class="btn ghost" href="https://upwork.com">Upwork</a>
+          <a class="btn ghost" href="https://github.com/mouhamadou-dji">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 ReapFX</span>
+    <span>Paris, France</span>
+  </footer>
+</div>
