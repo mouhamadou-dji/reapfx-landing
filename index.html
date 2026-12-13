@@ -3,114 +3,155 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ReapFX · Roblox lead programmer</title>
-<meta name="description" content="ReapFX: Roblox lead programmer. Combat, movement, vehicles, economy, VFX and sound design, shipped in live games.">
-<meta property="og:title" content="ReapFX · Roblox lead programmer">
-<meta property="og:description" content="Combat, movement, vehicles, economy, VFX and sound design, shipped in live Roblox games.">
+<title>ReapFX · Roblox scripting and sound design</title>
+<meta name="description" content="ReapFX: Roblox lead programmer and sound designer. Combat, movement, vehicles, economy, and SFX synced to cutscenes.">
+<meta property="og:title" content="ReapFX · Roblox scripting and sound design">
+<meta property="og:description" content="Lead programmer on live Roblox games, and sound designer for ultimates and cutscenes.">
 <meta property="og:image" content="assets/showreel.jpg">
-<meta name="theme-color" content="#101114">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23101114'/><path d='M10 23V9h7.2a4.3 4.3 0 0 1 0 8.6H10m6.4 0L22 23' stroke='%23ff5a36' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<meta name="theme-color" content="#2a84bb">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23103a62'/><path d='M10 23V9h7.2a4.3 4.3 0 0 1 0 8.6H10m6.4 0L22 23' stroke='%23ff7a50' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+<div class="surface" aria-hidden="true">
+  <svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path class="w1" d="M0 30 C 180 10 360 50 540 30 S 900 10 1080 30 S 1260 50 1440 30 V0 H0Z"/><path class="w2" d="M0 22 C 200 42 400 6 600 24 S 1000 40 1200 20 S 1360 14 1440 22 V0 H0Z"/></svg>
+</div>
 
 <header class="nav">
   <div class="nav-in">
     <a class="brand" href="#top" aria-label="ReapFX home">Reap<span>FX</span></a>
     <nav aria-label="Sections">
-      <a href="#clips">Clips</a>
+      <a href="#about">About</a>
+      <a href="#scripting">Scripting</a>
+      <a href="#sound">Sound</a>
       <a href="#games">Games</a>
-      <a href="#build">What I build</a>
       <a href="#contact">Contact</a>
     </nav>
     <a class="status" href="#contact"><i></i>Open for commissions</a>
   </div>
 </header>
 
+<div class="depth mono" aria-hidden="true"><span id="depth">0</span> m</div>
+
 <main id="top">
 
   <section class="hero wrap">
-    <div class="hero-copy">
-      <p class="eyebrow mono">ReapFX · Roblox developer</p>
-      <h1>I build the systems that make Roblox games feel good to play.</h1>
-      <p class="lede">Lead programmer on live games. Combat, movement, vehicles, economy and full game loops, plus the VFX, sound and UI so they ship finished.</p>
+    <div class="hero-copy reveal">
+      <p class="eyebrow mono">0 m · Surface</p>
+      <h1>Roblox scripting and sound design, from the same person.</h1>
+      <p class="lede">I'm ReapFX. Lead programmer on live games, and the sound designer behind a pile of ultimates and cutscenes. The hit and the sound land on the same frame.</p>
       <div class="cta">
-        <a class="btn primary" href="#clips">Watch clips</a>
+        <a class="btn primary" href="#scripting">Dive in</a>
         <a class="btn" href="#contact">Get in touch</a>
       </div>
     </div>
 
-    <figure class="reel">
+    <figure class="reel reveal" style="--d:120ms">
       <video id="reel" src="assets/showreel.mp4" poster="assets/showreel.jpg" autoplay muted loop playsinline preload="auto" aria-label="Showreel"></video>
       <figcaption class="mono">Showreel · 0:32</figcaption>
     </figure>
+  </section>
 
-    <dl class="stats">
-      <div><dt>7+</dt><dd>years making games</dd></div>
+  <section id="about" class="wrap block">
+    <p class="eyebrow mono reveal">200 m · About</p>
+    <div class="about">
+      <article class="reveal">
+        <div class="big">7+ <span>years</span></div>
+        <h2>Scripting</h2>
+        <p>7+ years making games and 2+ years of Luau full time. Lead programmer on Kaller, Oathbound, Nuclear Nations and Quantum TD, and a contributor on two front page games, Dokkodo and Reawakened.</p>
+        <ul class="mono">
+          <li>Combat, parries, movesets</li>
+          <li>Movement, weapons, vehicles</li>
+          <li>Economy, shops, battle passes</li>
+          <li>DataStore, MemoryStore, matchmaking</li>
+          <li>Full game loops and UI wiring</li>
+        </ul>
+      </article>
+      <article class="reveal" style="--d:100ms">
+        <div class="big">8 <span>cutscenes</span></div>
+        <h2>Sound design</h2>
+        <p>Ultimates and cutscenes scored to the frame, plus weapon, movement and UI sound packs. I go through the clip frame by frame, build every hit from layered sources, and check it against the reference before it goes out.</p>
+        <ul class="mono">
+          <li>Ultimates and cutscenes</li>
+          <li>Weapon and gun packs</li>
+          <li>Movement, impacts, UI</li>
+          <li>Uploaded and wired in game</li>
+        </ul>
+      </article>
+    </div>
+    <dl class="stats reveal">
       <div><dt>2</dt><dd>front page credits</dd></div>
       <div><dt>40k+</dt><dd>visits on Nuclear Nations</dd></div>
       <div><dt>20+</dt><dd>shipped Kaller updates</dd></div>
+      <div><dt>4</dt><dd>live games as lead</dd></div>
     </dl>
   </section>
 
-  <section id="clips" class="wrap block">
-    <div class="head">
-      <h2>Clips</h2>
-      <p class="sub">Hover to preview. Click to watch with sound and see what I built.</p>
+  <section id="scripting" class="wrap block">
+    <div class="head reveal">
+      <div>
+        <p class="eyebrow mono">1,000 m · Scripting</p>
+        <h2>Systems I built</h2>
+      </div>
+      <p class="sub">Hover to preview. Click to watch with sound.</p>
     </div>
+    <div class="grid two" id="grid-scripting"></div>
+  </section>
 
-    <div class="filters" role="group" aria-label="Filter clips">
-      <button class="on" data-f="all">All</button>
-      <button data-f="systems">Systems</button>
-      <button data-f="combat">Combat</button>
-      <button data-f="vfx">VFX</button>
-      <button data-f="ui">UI</button>
-      <button data-f="sound">Sound</button>
+  <section id="sound" class="wrap block">
+    <div class="head reveal">
+      <div>
+        <p class="eyebrow mono">2,000 m · Sound design</p>
+        <h2>Cutscenes I scored</h2>
+      </div>
+      <p class="sub">The visuals are the client's, every sound is mine. Turn sound on.</p>
     </div>
-
-    <div class="grid" id="grid"></div>
+    <div class="grid four" id="grid-sound"></div>
   </section>
 
   <section id="games" class="wrap block">
-    <div class="head">
-      <h2>Games</h2>
-      <p class="sub">Where my code is running right now.</p>
+    <div class="head reveal">
+      <div>
+        <p class="eyebrow mono">4,000 m · Games</p>
+        <h2>Where my code runs</h2>
+      </div>
     </div>
 
     <ol class="games">
-      <li>
+      <li class="reveal">
         <div class="g-role mono">Lead coder</div>
         <h3>Kaller</h3>
         <p>Star Wars style shooter. Blasters and lightsabers with deflection, six force powers, jetpack, 8 flyable vehicles, CTF and KOTH, dungeons, class skill trees, executions. 20+ published updates.</p>
       </li>
-      <li>
+      <li class="reveal" style="--d:60ms">
         <div class="g-role mono">Lead scripter · rev share</div>
         <h3>Oathbound</h3>
         <p>Spectator funded arena duels. The full loop: crowd betting, currency, rewards, chaos events, shop, inventory, leaderboards and finishers. Launched December 2026.</p>
       </li>
-      <li>
+      <li class="reveal" style="--d:120ms">
         <div class="g-role mono">Lead programmer</div>
         <h3>Nuclear Nations</h3>
         <p>Island warfare. Power based economy, missile trucks and silos, air defense with hit chances, a 28 unit army, boats, auto rebuilding ruins and an airdrop cinematic. 40k+ visits since launch.</p>
       </li>
-      <li>
+      <li class="reveal">
         <div class="g-role mono">Lead programmer</div>
         <h3>Quantum TD</h3>
         <p>Tower defense. Enemies run on the server as pure data with client interpolation, so hundreds of units stay smooth. Config driven waves, towers and targeting in strict typed Luau with Rojo.</p>
       </li>
-      <li>
-        <div class="g-role mono">Co-founder</div>
-        <h3>Harvest Rite</h3>
-        <p>Multiplayer shooter from Akido Interactive, my three person studio. Crates, emotes, invites, plus a studio Discord bot with Open Cloud moderation and live stats.</p>
+      <li class="reveal" style="--d:60ms">
+        <div class="g-role mono">Commission</div>
+        <h3>Killer Rankings Online</h3>
+        <p>Fighting styles (Indestructible, Chi Scissors), the ocean with swimming, air and a whale, plus the VFX and sound that go with them.</p>
       </li>
-      <li>
+      <li class="reveal" style="--d:120ms">
         <div class="g-role mono">Own game</div>
         <h3>Pixel Volleyball</h3>
         <p>2v2 ranked with ELO, cross server MemoryStore matchmaking and parties, sprite based characters and a full stadium.</p>
       </li>
     </ol>
 
-    <div class="credits">
+    <div class="credits reveal">
       <p class="mono">Front page credits</p>
       <div>
         <h3>Dokkodo</h3>
@@ -123,42 +164,20 @@
     </div>
   </section>
 
-  <section id="build" class="wrap block">
-    <div class="head">
-      <h2>What I build</h2>
-    </div>
-    <div class="build">
-      <article>
-        <h3>Systems</h3>
-        <p>Combat with parries, posture and hit confirm. Movement, weapons, vehicles, NPC AI. Economy, monetization, DataStore and MemoryStore, matchmaking and teleports. Server authoritative and data driven.</p>
-      </article>
-      <article>
-        <h3>VFX</h3>
-        <p>Particles, beams and trails for skills, ultimates, impacts and crates. Tuned frame by frame against your reference.</p>
-      </article>
-      <article>
-        <h3>Sound design</h3>
-        <p>Layered SFX for weapons and moves, and full soundtracks synced to cutscenes and ultimates.</p>
-      </article>
-      <article>
-        <h3>UI</h3>
-        <p>Menus, HUDs, shops and skill trees, built in Studio and wired to the game, not left as a mockup.</p>
-      </article>
-    </div>
+  <section id="contact" class="wrap block contact">
+    <p class="eyebrow mono reveal">6,000 m · Contact</p>
+    <h2 class="reveal">Have a game that needs a programmer or a sound designer?</h2>
+    <p class="sub reveal">Commissions, monthly lead roles or rev share. Send the idea and a reference clip.</p>
 
     <ol class="steps">
-      <li><span class="mono">01</span><h3>Scope</h3><p>You send the idea or a reference clip. I reply with what it takes and a price per milestone.</p></li>
-      <li><span class="mono">02</span><h3>Build</h3><p>I work in your place or Team Create and send short clips as each piece lands.</p></li>
-      <li><span class="mono">03</span><h3>Playtest</h3><p>You play it, I fix what feels off. Feel is part of the job, not an extra.</p></li>
-      <li><span class="mono">04</span><h3>Ship</h3><p>Clean handoff, notes on how it fits together, and fixes after launch.</p></li>
+      <li class="reveal"><span class="mono">01</span><h3>Scope</h3><p>You send the idea or a reference. I reply with what it takes and a price per milestone.</p></li>
+      <li class="reveal" style="--d:60ms"><span class="mono">02</span><h3>Build</h3><p>I work in your place or Team Create and send short clips as each piece lands.</p></li>
+      <li class="reveal" style="--d:120ms"><span class="mono">03</span><h3>Playtest</h3><p>You play it, I fix what feels off. Feel is part of the job.</p></li>
+      <li class="reveal" style="--d:180ms"><span class="mono">04</span><h3>Ship</h3><p>Clean handoff, notes on how it fits together, and fixes after launch.</p></li>
     </ol>
-  </section>
 
-  <section id="contact" class="wrap block contact">
-    <h2>Have a game that needs a programmer?</h2>
-    <p class="sub">Commissions, monthly lead roles or rev share. Send the idea and a reference clip.</p>
-    <div class="links">
-      <button class="copy" data-copy="greatmlgd@gmail.com"><span class="k mono">Email</span><span class="v">greatmlgd@gmail.com</span><span class="hint mono">Copy</span></button>
+    <div class="links reveal">
+      <button class="copy" data-copy="mouhamadou.dji@gmail.com"><span class="k mono">Email</span><span class="v">mouhamadou.dji@gmail.com</span><span class="hint mono">Copy</span></button>
       <a href="https://www.roblox.com/search/users?keyword=greatmlgd1" target="_blank" rel="noopener"><span class="k mono">Roblox</span><span class="v">greatmlgd1</span><span class="hint mono">Open</span></a>
       <a href="https://github.com/mouhamadou-dji" target="_blank" rel="noopener"><span class="k mono">GitHub</span><span class="v">mouhamadou-dji</span><span class="hint mono">Open</span></a>
     </div>
@@ -167,7 +186,7 @@
 </main>
 
 <footer class="wrap foot mono">
-  <span>ReapFX</span><span>Updated December 2026</span>
+  <span>ReapFX</span><span>10,994 m · You hit the bottom</span>
 </footer>
 
 <dialog id="viewer" aria-label="Clip viewer">
