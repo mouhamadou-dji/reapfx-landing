@@ -1,14 +1,16 @@
 document.documentElement.classList.add("js");
 
 const scripting = [
+  { id: "oathbound-wallslam", title: "Oathbound: wall slam", role: "Lead scripter", dur: "0:26", feature: true,
+    desc: "Oathbound's arena combat: combos, wall slams into breakable rocks, ground cracks, yields and the crowd funding HUD." },
   { id: "kaller-gunship", title: "Kaller: flyable gunship", role: "Lead coder", dur: "0:18",
     desc: "One of the 8 flyable vehicles in Kaller. Hangar takeoff, flight controls and chase camera over the snow map." },
-  { id: "kro-chi", title: "KRO: Chi Scissors style", role: "Commission", dur: "0:25",
+  { id: "kro-chi", title: "KRO: Chi Scissors style", role: "Battlegrounds combat", dur: "0:25",
     desc: "A full fighting style for Killer Rankings Online: combo, chi vortex, slashes and hit effects. Cut from the game's official showcase." },
-  { id: "kro-indestructible", title: "KRO: Indestructible style", role: "Commission", dur: "0:22",
+  { id: "oathbound-pinball", title: "Oathbound: pinball combo", role: "Lead scripter", dur: "0:21",
+    desc: "Knocking a fighter round the arena like a pinball: slashes, dashes, ground cracks and hit stop on every bounce." },
+  { id: "kro-indestructible", title: "KRO: Indestructible style", role: "Battlegrounds combat", dur: "0:22",
     desc: "M1 combo, Indestructible Punch, Slam, Seven Second Lock and the Indestructible Body stages. Cut from the game's official showcase." },
-  { id: "pinball-combat", title: "Battlegrounds combat", role: "Commission", dur: "0:21",
-    desc: "Battlegrounds style combat with slashes, ground cracks and dashes, built to feel heavy on every hit." },
   { id: "gun-system", title: "Gun system", role: "Commission", dur: "0:24",
     desc: "Third and first person shooting, recoil, ammo, hit markers and damage numbers, ragdoll deaths and respawn, tested across clients." },
   { id: "cooking-loop", title: "Cooking game loop", role: "Commission", dur: "0:28",
@@ -42,7 +44,7 @@ function render(list, gridId, meta) {
   const grid = document.getElementById(gridId);
   list.forEach((c, i) => {
     const b = document.createElement("button");
-    b.className = "card reveal";
+    b.className = "card reveal" + (c.feature ? " feature" : "");
     b.style.setProperty("--d", (i % 4) * 60 + "ms");
     b.innerHTML = `
       <div class="thumb">
