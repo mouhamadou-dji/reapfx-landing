@@ -135,6 +135,31 @@ links.forEach(a => {
   if (s) spy.observe(s);
 });
 
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function countUp(el) {
+  const m = el.textContent.trim().match(/^(\d+)(.*)$/);
+  if (!m) return;
+  const end = +m[1], suffix = m[2], dur = 1400 + Math.min(end, 50) * 10;
+  if (still) return;
+  const t0 = performance.now();
+  const tick = now => {
+    const p = Math.min(1, (now - t0) / dur);
+    const e = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.round(end * e) + suffix;
+    if (p < 1) requestAnimationFrame(tick);
+  };
+  el.textContent = "0" + suffix;
+  requestAnimationFrame(tick);
+}
+const counts = document.querySelectorAll(".count");
+counts.forEach(el => { el.style.minWidth = el.textContent.trim().length + "ch"; });
+const cio = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { countUp(e.target); cio.unobserve(e.target); }
+  });
+}, { threshold: 0.6 });
+counts.forEach(el => cio.observe(el));
+
 const depthEl = document.getElementById("depth");
 const marks = [["#about", 200], ["#scripting", 1000], ["#sound", 2000], ["#games", 4000], ["#contact", 6000]];
 function depthAt() {
