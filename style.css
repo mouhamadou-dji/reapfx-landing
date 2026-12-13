@@ -139,7 +139,8 @@ p { margin: 0; }
 /* clip grids */
 .grid { display: grid; gap: 22px; }
 .grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.grid.four { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.grid.four { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
+.grid.four .card { width: calc((100% - 54px) / 4); }
 .card { text-align: left; display: block; width: 100%; }
 .thumb {
   position: relative; aspect-ratio: 16 / 9; overflow: hidden;
@@ -230,7 +231,8 @@ dialog[open]::backdrop { animation: fade 200ms ease; }
 
 @media (max-width: 960px) {
   .hero { grid-template-columns: minmax(0, 1fr); gap: 40px; padding-top: 64px; }
-  .grid.four, .games { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .games { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid.four .card { width: calc((100% - 18px) / 2); }
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .about, .credits, .links { grid-template-columns: minmax(0, 1fr); }
   .credits { gap: 18px; }
@@ -239,6 +241,7 @@ dialog[open]::backdrop { animation: fade 200ms ease; }
   .wrap, .nav-in { width: calc(100% - 32px); }
   .nav nav { display: none; }
   .grid.two, .games, .steps { grid-template-columns: minmax(0, 1fr); }
+  .grid.four .card { width: 100%; }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stats div:nth-child(3) { padding-left: 0; border-left: 0; }
   .v-info { flex-direction: column; }

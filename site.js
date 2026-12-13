@@ -24,20 +24,18 @@ const scripting = [
 ];
 
 const sound = [
+  { id: "sfx-cardinal-sword", title: "Cardinal: sword combo", dur: "0:12",
+    desc: "The four hit sword combo for Cardinal: air on the swings, a metal ring riding each blade, and heavier impacts. It became the template for every weapon in the game." },
   { id: "sfx-gear5", title: "Gear 5 giant fist", dur: "0:09",
     desc: "Synced ultimate sound: the transformation, the wind up and the giant fist landing." },
   { id: "sfx-cid", title: "Atomic ultimate", dur: "0:10",
     desc: "The build up, the eye flash and the blast, timed to the frame." },
   { id: "sfx-icefreeze", title: "Ice time freeze", dur: "0:09",
     desc: "Charge, burst, the freeze and the shatter." },
-  { id: "sfx-babylonia", title: "Babylonia ultimate", dur: "0:08",
-    desc: "A spinning blade charge and release in the Enuma Elish style." },
   { id: "sfx-gate", title: "Gate of Babylon", dur: "0:08",
     desc: "Portals opening and weapons firing out of them." },
   { id: "sfx-drop", title: "Drop cutscene", dur: "0:09",
     desc: "An impact, the slam and the drill reveal for a block character game." },
-  { id: "sfx-evo", title: "Evolution cutscene", dur: "0:08",
-    desc: "Fire burst, the transformation and the aftermath." },
   { id: "sfx-gurren", title: "Mech transformation", dur: "0:10",
     desc: "Drill, roar and the leap into a giant spiral form." }
 ];
@@ -90,7 +88,7 @@ function openClip(list, i) {
   vv.poster = `assets/posters/${c.id}.jpg`;
   document.getElementById("v-title").textContent = c.title;
   document.getElementById("v-desc").textContent = c.desc;
-  document.getElementById("v-tags").textContent = c.role || "Sound design · visuals by the client";
+  document.getElementById("v-tags").textContent = c.role || "Sound design";
   if (!dlg.open) dlg.showModal();
   vv.muted = false;
   vv.play().catch(() => {});
